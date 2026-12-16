@@ -3,24 +3,28 @@ public:
     vector<int> postorderTraversal(TreeNode* root) {
         if (!root) return {};
 
-        vector<int> result;
-        stack<TreeNode*> stack;
-        stack.push(root);
+        stack<TreeNode*> stack1, stack2;
+        stack1.push(root);
 
-        while (!stack.empty()) {
-            TreeNode* current = stack.top();
-            stack.pop();
-            result.push_back(current->val);
+        while (!stack1.empty()) {
+            TreeNode* current = stack1.top();
+            stack1.pop();
+            stack2.push(current);
 
             if (current->left) {
-                stack.push(current->left);
+                stack1.push(current->left);
             }
             if (current->right) {
-                stack.push(current->right);
+                stack1.push(current->right);
             }
         }
 
-        reverse(result.begin(), result.end());
+        vector<int> result;
+        while (!stack2.empty()) {
+            result.push_back(stack2.top()->val);
+            stack2.pop();
+        }
+
         return result;
     }
 };
