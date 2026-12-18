@@ -10,41 +10,36 @@
  * };
  */
 class Solution {
-    void preorder(int cc, int cr, TreeNode* root, vector<pair<int,pair<int,int>>>& nodes){
-        if(!root) return;
-
-        nodes.push_back({cc,{cr,root->val}});
-        preorder(cc-1,cr+1,root->left,nodes);
-        preorder(cc+1,cr+1,root->right,nodes);
-    }
-
 public:
     vector<vector<int>> verticalTraversal(TreeNode* root) {
         if(!root) return {};
-        vector<pair<int,pair<int,int>>> nodes;//{cc,cr,node->val}
 
-        preorder(0,0,root,nodes);
+        map<int,map<int,multiset<int>>> mpp;//{cc,cr}->{values}....sorts first using col then row then val
+        queue<pair<TreeNode*,pair<int,int>>> q;
 
-        sort(nodes.begin(),nodes.end());//sort in order of col then row then val
-
-        int prevCol = nodes[0].first;
-        vector<vector<int>> ans;
-        vector<int> temp;
-        for(int i = 0 ; i < nodes.size() ; i++){
-            int cc = nodes[i].first;
-            int cr = nodes[i].second.first;
-            int val = nodes[i].second.second;
-
-            if(cc != prevCol){
-                ans.push_back(temp);
-                temp = {};
-            }   
+        q.push({root,{0,0}});
+        while(!q.empty()){
+            auto p = q.front();
+            q.pop();
+            TreeNode* curr = p.first;
+            int cr = p.second.first;
+            int cc = p.second.second;
             
-            temp.push_back(val);
-            prevCol = cc;
+            mpp[cc][cr].insert(curr->val);
+
+            if(curr->left) q.push({curr->left,{cr+1,cc-1}});
+            if(curr->right) q.push({curr->right,{cr+1,cc+1}});
         }
 
-        ans.push_back(temp);//to add the last column
+        vector<vector<int>> ans;
+        for(auto p : mpp){
+            vector<int> col;
+            for(auto q : p.second){
+                col.insert(col.end(),q.second.begin(),q.second.end());
+            }
+            ans.push_back(col);
+        }
+
         return ans;
     }
 };
