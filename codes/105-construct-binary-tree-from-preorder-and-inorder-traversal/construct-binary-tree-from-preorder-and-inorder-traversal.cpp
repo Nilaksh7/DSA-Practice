@@ -30,7 +30,6 @@ class Solution {//Root L R        L Root R
 
 public:
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        TreeNode* root = nullptr;
         int n = preorder.size();
         unordered_map<int,int> mpp;
 
