@@ -20,17 +20,18 @@ public:
         while(!q.empty()){
             int n = q.size();
             long long lastIdx, firstIdx;
+            long long minIdx = q.front().second;
 
             for(int i = 0 ; i < n ; i++){
                 auto p = q.front();
                 q.pop();
                 TreeNode* curr = p.first;
-                long long idx = p.second;
+                long long idx = p.second - minIdx;
                 if(i == 0) firstIdx = idx;
                 if(i == n-1) lastIdx = idx;
 
-                if(curr->left) q.push({curr->left,2*idx+1-firstIdx});
-                if(curr->right) q.push({curr->right,2*idx+2-firstIdx});
+                if(curr->left) q.push({curr->left,2*idx+1});
+                if(curr->right) q.push({curr->right,2*idx+2});
             }
 
             maxWidth = max(maxWidth,lastIdx - firstIdx + 1);
