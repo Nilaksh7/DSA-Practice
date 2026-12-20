@@ -1,7 +1,6 @@
 
 class Codec {
 public:
-    // Serialize using BFS
     string serialize(TreeNode* root) {
         if (!root) return "";
 
@@ -27,36 +26,44 @@ public:
         return ans;
     }
 
-    // Deserialize using BFS
     TreeNode* deserialize(string data) {
         if (data.empty()) return nullptr;
 
-        stringstream ss(data);
-        string val;
+        vector<string> nodes;
+        string temp = "";
 
-        getline(ss, val, ',');
-        TreeNode* root = new TreeNode(stoi(val));
+        for (char c : data) {
+            if (c == ',') {
+                nodes.push_back(temp);
+                temp = "";
+            }
+            else {
+                temp += c;
+            }
+        }
+
+        TreeNode* root = new TreeNode(stoi(nodes[0]));
 
         queue<TreeNode*> q;
         q.push(root);
+
+        int i = 1;
 
         while (!q.empty()) {
             TreeNode* node = q.front();
             q.pop();
 
-            // Left child
-            getline(ss, val, ',');
-            if (val != "N") {
-                node->left = new TreeNode(stoi(val));
+            if (nodes[i] != "N") {
+                node->left = new TreeNode(stoi(nodes[i]));
                 q.push(node->left);
             }
+            i++;
 
-            // Right child
-            getline(ss, val, ',');
-            if (val != "N") {
-                node->right = new TreeNode(stoi(val));
+            if (nodes[i] != "N") {
+                node->right = new TreeNode(stoi(nodes[i]));
                 q.push(node->right);
             }
+            i++;
         }
 
         return root;
