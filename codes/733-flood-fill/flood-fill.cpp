@@ -1,6 +1,9 @@
 class Solution {
 public:
     vector<vector<int>> floodFill(vector<vector<int>>& image, int sr, int sc, int color) {
+        if(image[sr][sc] == color) return image;
+
+        
         int m = image.size();
         int n = image[0].size();
         queue<pair<int,int>> q;
