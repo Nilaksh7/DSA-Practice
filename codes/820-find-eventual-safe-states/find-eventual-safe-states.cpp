@@ -25,6 +25,8 @@ class Solution {
                 return false;
             }
             else if(!safe[nbr]){
+                pathVisited[curr] = 0;
+                safe[curr] = 0;
                 return false;
             }
         }
