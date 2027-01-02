@@ -1,63 +1,43 @@
-
 class Solution {
-
-    bool dfs(int curr, vector<int>& visited,
-             vector<int>& pathVisited, vector<int>& safe,
-             vector<vector<int>>& graph) {
-
-        visited[curr] = 1;
-        pathVisited[curr] = 1;
-        safe[curr] = 0;
-
-        for(int nbr : graph[curr]) {
-
-            if(!visited[nbr]) {
-
-                if(!dfs(nbr, visited, pathVisited, safe, graph)) {
-                    pathVisited[curr] = 0;
-                    safe[curr] = 0;
-                    return false;
-                }
-            }
-            else if(pathVisited[nbr]) {
-                pathVisited[curr] = 0;
-                safe[curr] = 0;
-                return false;
-            }
-            else if(!safe[nbr]){
-                pathVisited[curr] = 0;
-                safe[curr] = 0;
-                return false;
-            }
-        }
-
-        pathVisited[curr] = 0;
-        safe[curr] = 1;
-
-        return true;
-    }
-
-public:
+public://perform topo sort on reversed graph
     vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
-
         int n = graph.size();
-
-        vector<int> visited(n, 0);
-        vector<int> pathVisited(n, 0);
-        vector<int> safe(n, 0);
-        vector<int> ans;
-
-        for(int i = 0; i < n; i++) {
-            if(!visited[i]) {
-                dfs(i, visited, pathVisited, safe, graph);
+        vector<vector<int>> revGraph (n);
+        for(int i = 0 ; i < n ; i++){
+            for(int j = 0 ; j < graph[i].size() ; j++){
+                revGraph[graph[i][j]].push_back(i);
             }
         }
 
+        vector<int> inDegree(n);
         for(int i = 0 ; i < n ; i++){
-            if(safe[i])
-                ans.push_back(i);
+            for(int j = 0 ; j < revGraph[i].size() ; j++){
+                inDegree[revGraph[i][j]]++;
+            }
         }
 
+
+        queue<int> q;
+        for(int i = 0 ; i < n ; i++){
+            if(!inDegree[i])
+                q.push(i);
+        }
+
+        vector<int> ans;
+        while(!q.empty()){
+            int curr = q.front();
+            q.pop();
+            ans.push_back(curr);
+
+            for(int nbr : revGraph[curr]){
+                inDegree[nbr]--;
+
+                if(!inDegree[nbr])
+                    q.push(nbr);
+            }
+        }
+
+        sort(ans.begin(),ans.end());
         return ans;
     }
 };
